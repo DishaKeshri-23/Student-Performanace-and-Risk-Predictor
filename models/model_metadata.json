@@ -1,0 +1,109 @@
+{
+  "trained_at_utc": "2026-12-01T12:52:39.076340+00:00",
+  "dataset_path": "D:\\ML Projects\\student-performance-risk-predictor\\data\\raw\\student_data.csv",
+  "n_rows": 2000,
+  "train_rows": 1600,
+  "test_rows": 400,
+  "features": [
+    "attendance_rate",
+    "study_hours_per_week",
+    "previous_gpa",
+    "midterm_score",
+    "assignment_completion_rate",
+    "quiz_average",
+    "lms_logins_per_week",
+    "sleep_hours_per_night",
+    "missed_deadlines",
+    "tutoring_support",
+    "internet_access",
+    "extracurricular_load"
+  ],
+  "regression": {
+    "selected_model": "Ridge",
+    "cv_rmse_comparison": {
+      "Ridge": 4.3174,
+      "RandomForestRegressor": 5.2023,
+      "GradientBoostingRegressor": 4.6889
+    },
+    "test_rmse": 4.2624,
+    "test_mae": 3.3004,
+    "test_r2": 0.9299,
+    "feature_importance": {
+      "midterm_score": 0.1621,
+      "missed_deadlines": 0.1092,
+      "previous_gpa": 0.0544,
+      "quiz_average": 0.0444,
+      "study_hours_per_week": 0.0393,
+      "attendance_rate": 0.0236,
+      "assignment_completion_rate": 0.0227,
+      "extracurricular_load": 0.0197,
+      "internet_access": 0.0194,
+      "tutoring_support": 0.0148,
+      "lms_logins_per_week": 0.0061,
+      "sleep_hours_per_night": 0.0009
+    }
+  },
+  "classification": {
+    "selected_model": "LogisticRegression",
+    "cv_f1_macro_comparison": {
+      "LogisticRegression": 0.8882,
+      "RandomForestClassifier": 0.8698,
+      "GradientBoostingClassifier": 0.8595
+    },
+    "test_accuracy": 0.9,
+    "test_f1_macro": 0.8876,
+    "test_f1_weighted": 0.9,
+    "classification_report": {
+      "Low": {
+        "precision": 0.8452380952380952,
+        "recall": 0.922077922077922,
+        "f1-score": 0.8819875776397516,
+        "support": 77.0
+      },
+      "Medium": {
+        "precision": 0.847457627118644,
+        "recall": 0.819672131147541,
+        "f1-score": 0.8333333333333334,
+        "support": 122.0
+      },
+      "High": {
+        "precision": 0.9545454545454546,
+        "recall": 0.9402985074626866,
+        "f1-score": 0.9473684210526315,
+        "support": 201.0
+      },
+      "accuracy": 0.9,
+      "macro avg": {
+        "precision": 0.8824137256340646,
+        "recall": 0.8940161868960499,
+        "f1-score": 0.8875631106752389,
+        "support": 400.0
+      },
+      "weighted avg": {
+        "precision": 0.9008420005136106,
+        "recall": 0.9,
+        "f1-score": 0.9000019069412661,
+        "support": 400.0
+      }
+    },
+    "feature_importance": {
+      "missed_deadlines": 0.3005,
+      "midterm_score": 0.0898,
+      "attendance_rate": 0.0415,
+      "previous_gpa": 0.0311,
+      "study_hours_per_week": 0.0279,
+      "assignment_completion_rate": 0.0241,
+      "lms_logins_per_week": 0.024,
+      "internet_access": 0.0162,
+      "quiz_average": 0.0139,
+      "tutoring_support": 0.0096,
+      "extracurricular_load": 0.0006,
+      "sleep_hours_per_night": -0.0023
+    }
+  },
+  "artifacts": {
+    "regressor": "D:\\ML Projects\\student-performance-risk-predictor\\models\\performance_regressor.joblib",
+    "classifier": "D:\\ML Projects\\student-performance-risk-predictor\\models\\risk_classifier.joblib",
+    "evaluation_plot": "D:\\ML Projects\\student-performance-risk-predictor\\reports\\evaluation_summary.png"
+  }
+}
